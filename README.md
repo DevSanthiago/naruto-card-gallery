@@ -49,14 +49,14 @@ Naruto-Card-Gallery/
 
 ## 🚀 Como Executar
 1- Clone o repositório:
-```git clone https://github.com/JohnReiiss/Naruto-Card-Gallery.git```
+```git clone https://github.com/DevSanthiago/Naruto-Card-Gallery.git```
 
 2- Abra index.html no navegador
 
 ---
 
-## 🔗Acesso ao deploy GitHub Pages
-https://johnreiiss.github.io/Naruto-Card-Gallery/
+## 🔗Acesso ao deploy
+https://naruto-card-gallery.netlify.app/
 ---
 
 ## 🎨 Personalização
@@ -78,7 +78,7 @@ Este projeto está sob a licença MIT
 ## 📱 Contato
 - 📧 **E-mail:** johnatan.reiiss@icloud.com
 - 🔗 **LinkedIn:** [linkedin.com/in/johnatan-Reis](https://www.linkedin.com/in/johnatan-dos-santos-reis-945092b7/)
-- 💻 **GitHub:** [github.com/JohnReiiss](https://github.com/JohnReiiss)
+- 💻 **GitHub:** [github.com/JohnReiiss](https://github.com/DevSanthiago)
 - 🧑‍💻 **Desenvolvedor**: [Johnatan dos Santos Reis]  
 
 ---
