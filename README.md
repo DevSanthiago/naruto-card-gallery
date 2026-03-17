@@ -78,7 +78,7 @@ Este projeto está sob a licença MIT
 ## 📱 Contato
 - 📧 **E-mail:** johnatan.reiiss@icloud.com
 - 🔗 **LinkedIn:** [linkedin.com/in/johnatan-Reis](https://www.linkedin.com/in/johnatan-dos-santos-reis-945092b7/)
-- 💻 **GitHub:** [github.com/JohnReiiss](https://github.com/DevSanthiago)
+- 💻 **GitHub:** [github.com/DevSanthiago](https://github.com/DevSanthiago)
 - 🧑‍💻 **Desenvolvedor**: [Johnatan dos Santos Reis]  
 
 ---
