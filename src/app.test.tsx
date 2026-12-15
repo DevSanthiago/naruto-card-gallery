@@ -1,0 +1,60 @@
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { describe, expect, it } from 'vitest'
+import { App } from './app'
+import { chakraModes } from './data/chakra-modes'
+
+const getTrigger = (title: string) => screen.getByRole('button', { name: title })
+
+const [firstMode, secondMode, thirdMode, lastMode] = chakraModes
+
+describe('App', () => {
+  it('abre a página com o primeiro modo expandido', () => {
+    render(<App />)
+
+    expect(getTrigger(firstMode.title)).toHaveAttribute('aria-expanded', 'true')
+    expect(getTrigger(firstMode.title)).toHaveAttribute('aria-disabled', 'true')
+    expect(getTrigger(secondMode.title)).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.getByRole('region', { name: firstMode.title })).toBeVisible()
+  })
+
+  it('expande o card clicado e recolhe o anterior', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    await user.click(getTrigger(thirdMode.title))
+
+    expect(getTrigger(thirdMode.title)).toHaveAttribute('aria-expanded', 'true')
+    expect(getTrigger(firstMode.title)).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.getByText(thirdMode.description)).toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: firstMode.title })).not.toBeInTheDocument()
+  })
+
+  it('navega entre os cards pelo teclado e expande com Enter', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    await user.tab()
+    expect(getTrigger(firstMode.title)).toHaveFocus()
+
+    await user.keyboard('{ArrowRight}')
+    expect(getTrigger(secondMode.title)).toHaveFocus()
+
+    await user.keyboard('{End}')
+    expect(getTrigger(lastMode.title)).toHaveFocus()
+
+    await user.keyboard('{ArrowRight}')
+    expect(getTrigger(firstMode.title)).toHaveFocus()
+
+    await user.keyboard('{ArrowLeft}{Enter}')
+    expect(getTrigger(lastMode.title)).toHaveAttribute('aria-expanded', 'true')
+  })
+
+  it('descreve cada imagem com texto alternativo', () => {
+    render(<App />)
+
+    for (const mode of chakraModes) {
+      expect(screen.getByAltText(mode.imageAlt)).toBeInTheDocument()
+    }
+  })
+})
