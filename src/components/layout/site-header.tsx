@@ -1,0 +1,51 @@
+import { m } from 'motion/react'
+import { introContainerVariants, introItemVariants } from '@/animations/intro-animations'
+import { formatPosition } from '@/lib/format-position'
+
+interface SiteHeaderProps {
+  readonly activeIndex: number
+  readonly total: number
+}
+
+export const SiteHeader = ({ activeIndex, total }: SiteHeaderProps) => (
+  <m.header
+    variants={introContainerVariants}
+    initial="hidden"
+    animate="visible"
+    className="flex flex-col gap-6 pt-10 pb-8 md:flex-row md:items-end md:justify-between md:pt-10 md:pb-8"
+  >
+    <div>
+      <m.p
+        variants={introItemVariants}
+        className="flex items-center gap-3 text-xs font-semibold tracking-[0.3em] text-white/60 uppercase"
+      >
+        <span
+          aria-hidden="true"
+          className="h-px w-10 bg-(--accent) transition-colors duration-700"
+        />
+        Galeria de transformações
+      </m.p>
+      <m.h1
+        variants={introItemVariants}
+        className="mt-4 font-display text-[clamp(3.5rem,7vw,7rem)] leading-[0.85] tracking-wide uppercase"
+      >
+        Naruto <span className="text-(--accent) transition-colors duration-700">Uzumaki</span>
+      </m.h1>
+      <m.p
+        variants={introItemVariants}
+        className="mt-5 max-w-[46ch] text-base text-pretty text-white/70 md:text-lg"
+      >
+        Quatro estágios do chakra do sétimo Hokage, da Nove Caudas ao Modo Bárion. Escolha um card
+        para explorar.
+      </m.p>
+    </div>
+    <m.p
+      variants={introItemVariants}
+      aria-hidden="true"
+      className="font-display text-5xl leading-none tracking-wide text-white/90 tabular-nums md:text-7xl"
+    >
+      {formatPosition(activeIndex)}
+      <span className="text-white/50"> / {formatPosition(total - 1)}</span>
+    </m.p>
+  </m.header>
+)
