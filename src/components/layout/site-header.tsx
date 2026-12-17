@@ -5,13 +5,14 @@ import { formatPosition } from '@/lib/format-position'
 interface SiteHeaderProps {
   readonly activeIndex: number
   readonly total: number
+  readonly isRevealed: boolean
 }
 
-export const SiteHeader = ({ activeIndex, total }: SiteHeaderProps) => (
+export const SiteHeader = ({ activeIndex, total, isRevealed }: SiteHeaderProps) => (
   <m.header
     variants={introContainerVariants}
     initial="hidden"
-    animate="visible"
+    animate={isRevealed ? 'visible' : 'hidden'}
     className="flex flex-col gap-6 pt-10 pb-8 md:flex-row md:items-end md:justify-between md:pt-10 md:pb-8"
   >
     <div>
