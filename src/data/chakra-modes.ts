@@ -15,6 +15,7 @@ export const chakraModes = [
     image: nineTailsChakraFlow,
     imageAlt: 'Naruto criança envolto pelo chakra vermelho da Nove Caudas.',
     imageFocus: '50% 30%',
+    effect: 'nine-tails-cloak',
   },
   {
     id: 'sage-mode',
@@ -26,6 +27,7 @@ export const chakraModes = [
     image: sageMode,
     imageAlt: 'Naruto no Modo Sábio, com as pálpebras pigmentadas de laranja.',
     imageFocus: '50% 35%',
+    effect: 'sage-aura',
   },
   {
     id: 'six-paths-sage-mode',
@@ -37,6 +39,7 @@ export const chakraModes = [
     image: sixPathsSageMode,
     imageAlt: 'Naruto no Modo Sábio dos Seis Caminhos, envolto em chakra dourado.',
     imageFocus: '55% 35%',
+    effect: 'truth-seeking-orbs',
   },
   {
     id: 'baryon-mode',
@@ -48,5 +51,6 @@ export const chakraModes = [
     image: baryonMode,
     imageAlt: 'Naruto no Modo Bárion, cercado por chamas de chakra vermelhas.',
     imageFocus: '50% 30%',
+    effect: 'baryon-aura',
   },
 ] as const satisfies readonly ChakraMode[]

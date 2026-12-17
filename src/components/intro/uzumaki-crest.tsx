@@ -4,31 +4,25 @@ import {
   crestSpiralVariants,
   crestVariants,
 } from '@/animations/splash-animations'
-import { createSpiralPath } from '@/lib/spiral-path'
-
-const crestCenter = 100
-const crestRadius = 84
-
-const spiralPath = createSpiralPath({
-  center: crestCenter,
-  innerRadius: 4,
-  outerRadius: crestRadius,
-  turns: 2.75,
-  steps: 220,
-})
+import { uzumakiCrest } from '@/data/uzumaki-crest'
 
 export const UzumakiCrest = () => (
   <m.svg
-    viewBox="0 0 200 200"
+    viewBox={uzumakiCrest.viewBox}
     fill="none"
     stroke="currentColor"
-    strokeWidth="12"
+    strokeWidth={uzumakiCrest.strokeWidth}
     strokeLinecap="round"
     strokeLinejoin="round"
     variants={crestVariants}
     className="size-40 text-(--accent) md:size-52"
   >
-    <m.circle cx={crestCenter} cy={crestCenter} r={crestRadius} variants={crestRingVariants} />
-    <m.path d={spiralPath} variants={crestSpiralVariants} />
+    <m.circle
+      cx={uzumakiCrest.center}
+      cy={uzumakiCrest.center}
+      r={uzumakiCrest.radius}
+      variants={crestRingVariants}
+    />
+    <m.path d={uzumakiCrest.spiralPath} variants={crestSpiralVariants} />
   </m.svg>
 )

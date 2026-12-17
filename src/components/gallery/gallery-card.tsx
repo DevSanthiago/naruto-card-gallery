@@ -5,6 +5,7 @@ import { usePointerTilt } from '@/hooks/use-pointer-tilt'
 import { formatPosition } from '@/lib/format-position'
 import type { ChakraMode } from '@/types/chakra-mode'
 import type { CssCustomProperties } from '@/types/css-custom-properties'
+import { CardEffect } from '@/components/effects/card-effect'
 import { CardImage } from './card-image'
 import { CardPanel } from './card-panel'
 
@@ -35,8 +36,9 @@ export const GalleryCard = ({
     <li
       data-state={state}
       style={accentStyle}
-      className="flex-[0_0_4.25rem] transition-[flex-grow,flex-basis] duration-700 ease-out-expo data-[state=expanded]:flex-[1_1_0%] motion-reduce:transition-none md:flex-[0_0_5.5rem] md:data-[state=expanded]:flex-[1_1_0%]"
+      className="relative flex-[0_0_4.25rem] transition-[flex-grow,flex-basis] duration-700 ease-out-expo data-[state=expanded]:z-10 data-[state=expanded]:flex-[1_1_0%] motion-reduce:transition-none md:flex-[0_0_5.5rem] md:data-[state=expanded]:flex-[1_1_0%]"
     >
+      <CardEffect effect={mode.effect} />
       <m.article
         data-state={state}
         variants={introItemVariants}
@@ -84,7 +86,7 @@ export const GalleryCard = ({
               onKeyDown={(event) => {
                 onTriggerKeyDown(event, index)
               }}
-              className="block max-w-full min-w-0 cursor-pointer text-left text-2xl leading-[0.95] text-white outline-none group-data-[state=expanded]/card:text-[clamp(2.75rem,3.5vw+1.5rem,5.25rem)] after:absolute after:inset-0 after:z-20 after:content-[''] aria-disabled:cursor-default md:group-data-[state=collapsed]/card:text-[1.4rem]"
+              className="block max-w-full min-w-0 cursor-pointer text-left text-2xl leading-[0.95] text-white outline-none group-data-[state=expanded]/card:text-[clamp(2rem,1.4vw+1.35rem,3.25rem)] after:absolute after:inset-0 after:z-20 after:content-[''] aria-disabled:cursor-default md:group-data-[state=collapsed]/card:text-[1.4rem]"
             >
               <span className="block max-md:group-data-[state=collapsed]/card:truncate max-md:group-data-[state=collapsed]/card:py-[0.12em] md:group-data-[state=collapsed]/card:rotate-180 md:group-data-[state=collapsed]/card:whitespace-nowrap md:group-data-[state=collapsed]/card:[writing-mode:vertical-rl]">
                 {mode.title}

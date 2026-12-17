@@ -33,6 +33,65 @@
   --color-ink-800: #15151b;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-chakra-flicker: chakra-flicker 2.4s ease-in-out infinite;
+  --animate-chakra-bubble: chakra-bubble 2.4s ease-in infinite;
+  --animate-chakra-ember: chakra-ember 2s linear infinite;
+  --animate-orb-float: orb-float 4.5s ease-in-out infinite;
+
+  @keyframes chakra-flicker {
+    0%,
+    100% {
+      opacity: var(--aura-opacity);
+      transform: scale(1);
+    }
+    50% {
+      opacity: calc(var(--aura-opacity) * 0.7);
+      transform: scale(1.012, 1.022);
+    }
+  }
+
+  @keyframes chakra-bubble {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.2);
+    }
+    18% {
+      opacity: 0.95;
+    }
+    75% {
+      opacity: 0.85;
+      transform: translate(-50%, calc(-50% - 1.6rem)) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-50%, calc(-50% - 2.2rem)) scale(1.35);
+    }
+  }
+
+  @keyframes chakra-ember {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    15% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(calc(-50% + 0.6rem), calc(-50% - 5rem)) scale(0.3);
+    }
+  }
+
+  @keyframes orb-float {
+    0%,
+    100% {
+      translate: -50% -50%;
+    }
+    50% {
+      translate: -50% calc(-50% - 0.6rem);
+    }
+  }
 }
 
 @layer base {
