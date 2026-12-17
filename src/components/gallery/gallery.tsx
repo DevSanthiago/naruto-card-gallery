@@ -10,6 +10,7 @@ interface GalleryProps {
   readonly onActivate: (id: string) => void
   readonly registerTrigger: (id: string) => RefCallback<HTMLButtonElement>
   readonly onTriggerKeyDown: (event: KeyboardEvent<HTMLButtonElement>, index: number) => void
+  readonly isRevealed: boolean
 }
 
 export const Gallery = ({
@@ -18,12 +19,13 @@ export const Gallery = ({
   onActivate,
   registerTrigger,
   onTriggerKeyDown,
+  isRevealed,
 }: GalleryProps) => (
   <m.ul
     aria-label="Modos de Naruto Uzumaki"
     variants={introContainerVariants}
     initial="hidden"
-    animate="visible"
+    animate={isRevealed ? 'visible' : 'hidden'}
     className="flex h-[max(36rem,78svh)] flex-col gap-3 md:h-[clamp(26rem,calc(100svh-19rem),44rem)] md:flex-row md:gap-4"
   >
     {modes.map((mode, index) => (
