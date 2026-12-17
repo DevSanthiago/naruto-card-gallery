@@ -89,7 +89,7 @@ O `netlify.toml` define o build (`npm run build`), a pasta publicada (`dist`), a
 
 ## Licença
 
-Código sob licença MIT. As fontes Bebas Neue e Inter estão sob a SIL Open Font License (ver `src/assets/fonts/`).
+Código sob licença MIT. As fontes Bebas Neue, Inter e Yuji Syuku (recortada aos caracteres de うずまきナルト) estão sob a SIL Open Font License (ver `src/assets/fonts/`).
 
 Projeto de fã, sem fins lucrativos. Naruto e seus personagens pertencem a Masashi Kishimoto e à Shueisha.
 
