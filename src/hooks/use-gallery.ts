@@ -1,9 +1,25 @@
-import { useCallback, useMemo, useRef, useState, type KeyboardEvent, type RefCallback } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type RefCallback,
+} from 'react'
 import { resolveRovingIndex } from '@/lib/roving-focus'
 
 interface GalleryItem {
   readonly id: string
 }
+
+const interactiveSelector = 'a, button, input, select, textarea, [contenteditable="true"]'
+
+const isInsideInteractiveElement = (target: EventTarget | null) =>
+  target instanceof Element && target.closest(interactiveSelector) !== null
+
+const hasModifier = (event: globalThis.KeyboardEvent) =>
+  event.altKey || event.ctrlKey || event.metaKey || event.shiftKey
 
 export const useGallery = <TItem extends GalleryItem>(items: readonly TItem[]) => {
   const [activeId, setActiveId] = useState(items[0]?.id)
@@ -43,10 +59,28 @@ export const useGallery = <TItem extends GalleryItem>(items: readonly TItem[]) =
       const target = items[targetIndex]
       if (!target) return
       event.preventDefault()
+      setActiveId(target.id)
       triggers.current.get(target.id)?.focus()
     },
     [items],
   )
+
+  useEffect(() => {
+    const handleDocumentKeyDown = (event: globalThis.KeyboardEvent) => {
+      if (event.defaultPrevented || hasModifier(event)) return
+      if (isInsideInteractiveElement(event.target)) return
+      const targetIndex = resolveRovingIndex(event.key, activeIndex, items.length)
+      if (targetIndex === null) return
+      const target = items[targetIndex]
+      if (!target) return
+      event.preventDefault()
+      setActiveId(target.id)
+    }
+    document.addEventListener('keydown', handleDocumentKeyDown)
+    return () => {
+      document.removeEventListener('keydown', handleDocumentKeyDown)
+    }
+  }, [items, activeIndex])
 
   return {
     activeId: activeItem?.id,
