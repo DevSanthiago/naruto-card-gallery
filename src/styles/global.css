@@ -22,11 +22,21 @@
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+@font-face {
+  font-family: 'Yuji Syuku';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../assets/fonts/yuji-syuku-uzumaki-naruto.woff2') format('woff2');
+  unicode-range: U+3046, U+304D, U+305A, U+307E, U+30C8, U+30CA, U+30EB;
+}
+
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Bebas Neue', 'Impact', 'Arial Narrow', sans-serif;
   --font-japanese:
-    'Hiragino Mincho ProN', 'Yu Mincho', 'YuMincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif;
+    'Yuji Syuku', 'Hiragino Mincho ProN', 'Yu Mincho', 'YuMincho', 'Noto Serif JP',
+    'Noto Serif CJK JP', serif;
 
   --color-ink-950: #050506;
   --color-ink-900: #0b0b0e;
