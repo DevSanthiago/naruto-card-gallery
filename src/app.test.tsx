@@ -30,7 +30,7 @@ describe('App', () => {
     expect(screen.queryByRole('region', { name: firstMode.title })).not.toBeInTheDocument()
   })
 
-  it('navega entre os cards pelo teclado e expande com Enter', async () => {
+  it('navega entre os cards pelas setas e expande o card de destino', async () => {
     const user = userEvent.setup()
     render(<App />)
 
@@ -39,14 +39,26 @@ describe('App', () => {
 
     await user.keyboard('{ArrowRight}')
     expect(getTrigger(secondMode.title)).toHaveFocus()
+    expect(getTrigger(secondMode.title)).toHaveAttribute('aria-expanded', 'true')
+    expect(getTrigger(firstMode.title)).toHaveAttribute('aria-expanded', 'false')
 
     await user.keyboard('{End}')
     expect(getTrigger(lastMode.title)).toHaveFocus()
+    expect(getTrigger(lastMode.title)).toHaveAttribute('aria-expanded', 'true')
 
     await user.keyboard('{ArrowRight}')
     expect(getTrigger(firstMode.title)).toHaveFocus()
+    expect(getTrigger(firstMode.title)).toHaveAttribute('aria-expanded', 'true')
+  })
 
-    await user.keyboard('{ArrowLeft}{Enter}')
+  it('navega pelas setas mesmo sem foco em um card', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    await user.keyboard('{ArrowRight}')
+    expect(getTrigger(secondMode.title)).toHaveAttribute('aria-expanded', 'true')
+
+    await user.keyboard('{ArrowLeft}{ArrowLeft}')
     expect(getTrigger(lastMode.title)).toHaveAttribute('aria-expanded', 'true')
   })
 

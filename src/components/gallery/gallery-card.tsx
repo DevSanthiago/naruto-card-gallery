@@ -84,9 +84,11 @@ export const GalleryCard = ({
               onKeyDown={(event) => {
                 onTriggerKeyDown(event, index)
               }}
-              className="block max-w-full cursor-pointer text-left text-2xl leading-[0.95] text-white outline-none group-data-[state=expanded]/card:text-[clamp(2.75rem,3.5vw+1.5rem,5.25rem)] after:absolute after:inset-0 after:z-20 after:content-[''] aria-disabled:cursor-default max-md:group-data-[state=collapsed]/card:truncate md:group-data-[state=collapsed]/card:rotate-180 md:group-data-[state=collapsed]/card:text-[1.4rem] md:group-data-[state=collapsed]/card:whitespace-nowrap md:group-data-[state=collapsed]/card:[writing-mode:vertical-rl]"
+              className="block max-w-full min-w-0 cursor-pointer text-left text-2xl leading-[0.95] text-white outline-none group-data-[state=expanded]/card:text-[clamp(2.75rem,3.5vw+1.5rem,5.25rem)] after:absolute after:inset-0 after:z-20 after:content-[''] aria-disabled:cursor-default md:group-data-[state=collapsed]/card:text-[1.4rem]"
             >
-              {mode.title}
+              <span className="block max-md:group-data-[state=collapsed]/card:truncate max-md:group-data-[state=collapsed]/card:py-[0.12em] md:group-data-[state=collapsed]/card:rotate-180 md:group-data-[state=collapsed]/card:whitespace-nowrap md:group-data-[state=collapsed]/card:[writing-mode:vertical-rl]">
+                {mode.title}
+              </span>
             </button>
           </h2>
           <CardPanel
