@@ -1,4 +1,5 @@
 import type { Picture } from 'vite-imagetools'
+import type { ChakraEffect } from './chakra-effect'
 
 export interface ChakraMode {
   readonly id: string
@@ -9,4 +10,5 @@ export interface ChakraMode {
   readonly image: Picture
   readonly imageAlt: string
   readonly imageFocus: string
+  readonly effect: ChakraEffect
 }

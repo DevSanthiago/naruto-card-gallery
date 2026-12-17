@@ -26,7 +26,7 @@ export const App = () => {
         <AmbientBackdrop accent={accent} />
         <div
           style={accentStyle}
-          className="mx-auto flex min-h-svh max-w-7xl flex-col px-5 md:px-10"
+          className="mx-auto flex min-h-svh max-w-7xl flex-col overflow-x-clip px-5 md:px-10"
         >
           <SiteHeader
             activeIndex={activeIndex}

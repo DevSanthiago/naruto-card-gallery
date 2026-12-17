@@ -1,5 +1,6 @@
 import { m } from 'motion/react'
 import { introContainerVariants, introItemVariants } from '@/animations/intro-animations'
+import { UzumakiMark } from '@/components/brand/uzumaki-mark'
 import { formatPosition } from '@/lib/format-position'
 
 interface SiteHeaderProps {
@@ -30,7 +31,11 @@ export const SiteHeader = ({ activeIndex, total, isRevealed }: SiteHeaderProps) 
         variants={introItemVariants}
         className="mt-4 font-display text-[clamp(3.5rem,7vw,7rem)] leading-[0.85] tracking-wide uppercase"
       >
-        Naruto <span className="text-(--accent) transition-colors duration-700">Uzumaki</span>
+        Naruto{' '}
+        <span className="whitespace-nowrap">
+          <span className="text-(--accent) transition-colors duration-700">Uzumaki</span>
+          <UzumakiMark className="ml-[0.22em] inline-block size-[0.78em] align-[-0.06em] text-(--accent) drop-shadow-[0_0_18px_color-mix(in_oklab,var(--accent)_45%,transparent)] transition-colors duration-700" />
+        </span>
       </m.h1>
       <m.p
         variants={introItemVariants}
